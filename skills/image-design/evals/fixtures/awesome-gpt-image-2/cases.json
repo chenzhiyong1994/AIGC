@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/freestylefly/awesome-gpt-image-2",
+  "totalCases": 4,
+  "cases": [
+    {
+      "id": 313,
+      "title": "电商商品展示设计",
+      "sourceLabel": "@example_author",
+      "sourceUrl": "https://example.com/case-313",
+      "prompt": "生成通用产品海报，突出商品、包装、广告和电商详情布局。",
+      "promptPreview": "生成通用产品海报，突出商品、包装、广告和电商详情布局。",
+      "category": "Products & E-commerce",
+      "styles": ["Product"],
+      "scenes": ["Commerce"],
+      "githubUrl": "https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/gallery-part-2.md#case-313"
+    },
+    {
+      "id": 415,
+      "title": "东方神话人物志百科海报",
+      "sourceLabel": "@example_author",
+      "sourceUrl": "https://example.com/case-415",
+      "prompt": "为东方神话人物制作百科海报。",
+      "promptPreview": "为东方神话人物制作百科海报。",
+      "category": "History & Classical Themes",
+      "styles": ["Poster"],
+      "scenes": ["History"],
+      "githubUrl": "https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/gallery-part-2.md#case-415"
+    },
+    {
+      "id": 519,
+      "title": "薄荷玫瑰香水电商图",
+      "sourceLabel": "@example_author",
+      "sourceUrl": "https://example.com/case-519",
+      "prompt": "保留香水瓶外观，使用克制留白、冷调逆光和轻奢电商构图。",
+      "promptPreview": "保留香水瓶外观，使用克制留白、冷调逆光和轻奢电商构图。",
+      "category": "Products & E-commerce",
+      "styles": ["Realistic"],
+      "scenes": ["Commerce"],
+      "githubUrl": "https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/gallery-part-2.md#case-519"
+    },
+    {
+      "id": 355,
+      "title": "概念字体海报 Prompt",
+      "sourceLabel": "@example_author",
+      "sourceUrl": "",
+      "prompt": "让准确标题成为海报主视觉。",
+      "promptPreview": "让准确标题成为海报主视觉。",
+      "category": "Posters & Typography",
+      "styles": ["Poster"],
+      "scenes": ["Creative"],
+      "githubUrl": "https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/gallery-part-2.md#case-355"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "repository": "https://github.com/freestylefly/awesome-gpt-image-2",
+  "templateDocument": "docs/templates.md",
+  "categories": [
+    {
+      "id": "cat-poster",
+      "value": "Posters & Typography",
+      "title": { "en": "Posters & Typography", "zh": "海报与排版" },
+      "description": { "en": "Posters and type-driven visuals.", "zh": "海报和字体视觉。" }
+    },
+    {
+      "id": "cat-product",
+      "value": "Products & E-commerce",
+      "title": { "en": "Products & E-commerce", "zh": "商品与电商" },
+      "description": { "en": "Product shots and ads.", "zh": "商品图和商业广告。" }
+    }
+  ],
+  "styles": [
+    { "id": "poster", "value": "Poster", "title": { "en": "Poster", "zh": "海报" }, "keywords": ["poster", "海报", "封面"] },
+    { "id": "product", "value": "Product", "title": { "en": "Product", "zh": "商品" }, "keywords": ["product", "商品", "包装"] }
+  ],
+  "scenes": [
+    { "id": "commerce", "value": "Commerce", "title": { "en": "Commerce", "zh": "商业" }, "keywords": ["commerce", "ad", "商业", "广告", "电商"] }
+  ],
+  "templates": [
+    {
+      "id": "product-commerce-visual",
+      "anchor": "tpl-product",
+      "title": { "en": "Product Commerce Visual", "zh": "商品商业视觉" },
+      "description": { "en": "Product shots and selling-point layouts.", "zh": "商品图和卖点排版。" },
+      "category": "Products & E-commerce",
+      "styles": ["Product"],
+      "scenes": ["Commerce"],
+      "tags": ["Product", "Commerce", "Packaging"],
+      "useWhen": { "en": "Use for product ads.", "zh": "用于商品广告。" },
+      "guidance": { "en": ["Define product and lighting."], "zh": ["定义商品和光线。"] },
+      "pitfalls": { "en": ["Avoid random props."], "zh": ["避免无关道具。"] },
+      "exampleCases": [519]
+    },
+    {
+      "id": "poster-layout-system",
+      "anchor": "tpl-poster",
+      "title": { "en": "Poster Layout System", "zh": "海报排版系统" },
+      "description": { "en": "Product poster compositions.", "zh": "产品海报构图。" },
+      "category": "Posters & Typography",
+      "styles": ["Poster"],
+      "scenes": ["Commerce"],
+      "tags": ["Poster", "Typography"],
+      "useWhen": { "en": "Use for posters.", "zh": "用于海报。" },
+      "guidance": { "en": ["Lock the headline."], "zh": ["锁定标题。"] },
+      "pitfalls": { "en": ["Avoid extra text."], "zh": ["避免额外文字。"] },
+      "exampleCases": [355]
+    }
+  ]
+}

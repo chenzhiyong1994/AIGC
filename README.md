@@ -29,13 +29,15 @@ AIGC Creative Skills 是一套面向创作型 AI Agent 的中文能力库，覆�
 
 | 入口 | 适合做什么 | 默认交付 |
 | --- | --- | --- |
-| [`image-design`](skills/image-design/SKILL.md) | 角色设定板、封面、产品图、分镜静帧、图生视频首尾帧 | 视觉设定、参考职责、审查摘要、唯一优化后提示词 |
+| [`image-design`](skills/image-design/SKILL.md) | 角色设定板、封面、产品图、UI、信息图、品牌/出版视觉、分镜静帧与首尾帧 | 视觉设定、参考职责、审查摘要、唯一优化后提示词 |
 | [`aigc-video`](skills/aigc-video/SKILL.md) | Seedance 分镜、文生视频/图生视频、延长、编辑、白模与复杂动作 | 导演契约、最小充分参考集、最终视频提示词 |
 | [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | 审看图片、提示词或外部成片，定位失败并修正 | 失败层判断、修正版、可复用反馈规则 |
 | [`music`](skills/music/SKILL.md) | 单曲、EP/专辑、歌词、曲风、Suno/Udio 字段、音频参考分析 | 创作简述、歌词/结构、风格提示词、平台字段 |
 | [`netease-music-*`](skills/netease-music-assistant/SKILL.md) | 网易云 CLI 安装、搜索、播放与偏好推荐 | 安装指引或可执行的音乐助手流程 |
 
 图片与视频能力共享一套[审查与优化闭环](references/quality-guides/%E5%AE%A1%E6%9F%A5%E4%B8%8E%E4%BC%98%E5%8C%96%E9%97%AD%E7%8E%AF.md)。视频能力目前对 Seedance 的素材引用、动作导演、首尾帧连续性和信息经济做了较细的约束；音乐能力则把歌词、风格、编曲和平台字段分开，便于继续迭代。
+
+图片任务在用户要求案例启发，或遇到 UI、信息图、字体海报、品牌触点、产品拆解等模板密集场景时，可以按需检索固定版本的 [`awesome-gpt-image-2` 文本素材库](skills/image-design/references/external-style-library.md)。该外挂只缓存模板与案例索引、不下载图片；第三方案例默认用于研究参考，最终提示词仍经过本项目的控制与质量闭环。
 
 ## 快速开始
 

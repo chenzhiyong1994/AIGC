@@ -1,0 +1,23 @@
+{
+  "name": "awesome-gpt-image-2",
+  "repository": "https://github.com/freestylefly/awesome-gpt-image-2",
+  "rawBase": "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2",
+  "commit": "76fcd0e6b3961ef2b041547aac654f1efd1ef270",
+  "license": "MIT",
+  "disclaimer": "https://github.com/freestylefly/awesome-gpt-image-2/blob/main/docs/disclaimer.md",
+  "defaultUse": "research-reference",
+  "files": [
+    {
+      "name": "style-library.json",
+      "upstreamPath": "data/style-library.json"
+    },
+    {
+      "name": "cases.json",
+      "upstreamPath": "data/cases.json"
+    },
+    {
+      "name": "templates.md",
+      "upstreamPath": "docs/templates.md"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ __pycache__/
 .aigc-local/
 output/
 docs/plans/
+.cache/
 *.log
 *.tmp
 
