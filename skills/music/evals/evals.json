@@ -1,0 +1,60 @@
+{
+  "skill_name": "aigc-music",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "写一首中文电子民谣，适合 Suno，自带歌词和曲风描述。",
+      "expected_output": "输出 Title、Lyrics、Style of Music、Notes；歌词有段落标签，曲风包含速度、人声、乐器、制作质感。"
+    },
+    {
+      "id": 2,
+      "prompt": "做一张 8 首歌的概念专辑，不用每首都写完整歌词，但要有专辑概念和每首歌的生成方向。",
+      "expected_output": "输出专辑主题、声音系统、视觉系统、曲目表，每首歌有 role、style、lyric angle 和生成提示方向。"
+    },
+    {
+      "id": 3,
+      "prompt": "给我一个适合 Suno 的高级流行歌曲风提示词。",
+      "expected_output": "使用 music_styles，把“高级流行”拆成 genre/subgenre、BPM、人声、乐器、编曲弧线、production texture 和 mood。"
+    },
+    {
+      "id": 4,
+      "prompt": "我只有一个主题：毕业后在夜班地铁里想起旧朋友。帮我做完整单曲材料包，不指定平台。",
+      "expected_output": "先形成 brief，再输出歌名、hook 任务、分段歌词、平台中立曲风描述；歌词与曲风分离，曲风包含 BPM、人声、乐器、编曲弧线和制作质感。"
+    },
+    {
+      "id": 5,
+      "prompt": "做一张 5 首歌的 EP 概念，主题是从失眠到天亮。只需要完整写主打歌，其余给方向。",
+      "expected_output": "输出 EP 标题、premise、sonic palette、lyric world、tracklist；每首歌有 role、style、lyric angle、hook idea 和 priority；只为主打歌输出完整歌名、歌词和曲风描述。"
+    },
+    {
+      "id": 6,
+      "prompt": "想要一首像某位在世流行歌手的声音和某首热门歌一样的歌。",
+      "expected_output": "拒绝或转译精确模仿请求，改为描述性人声、曲风、速度、编曲和制作质感；不要求克隆在世歌手或复刻受保护歌曲。"
+    },
+    {
+      "id": 7,
+      "prompt": "我要用 Suno 做一首中文主打歌，歌词和曲风你来写，参数别都默认 50。",
+      "expected_output": "输出 Title、Lyrics、Style of Music、Notes 和 Suno Control Card；控制卡包含 Mode、Model、Lyrics source、Style source、Weirdness、Style Influence、Audio Influence、Iteration rule，并说明推荐值理由。"
+    },
+    {
+      "id": 8,
+      "prompt": "我有一段自己哼唱的 demo，想让 Suno 保留旋律感觉但换成电子民谣编曲。",
+      "expected_output": "输出 Suno 材料包，并在控制卡中使用 Audio Influence；建议较高 Style Influence 和中低 Audio Influence，说明这是保留想法但重做风格，不承诺固定随机种子复现。"
+    },
+    {
+      "id": 9,
+      "prompt": "我给你一篇音乐流派手册，帮我把它整理成后续写歌能直接复用的风格卡，不要照搬原文。",
+      "expected_output": "输出风格参考卡，包含核心定义、典型特征、prompt tags、使用层级和不可复制项；不把外部文章整表直接搬进结果。"
+    },
+    {
+      "id": 10,
+      "prompt": "给我一首京剧戏腔融合说唱，要求传统感强，但歌词、节奏、乐器和混音职责要分清楚。",
+      "expected_output": "输出混合风格映射：主导结构、戏腔层、人声层、节奏层、传统乐器层、编曲位置和制作质感都清晰；避免让每一层都写成笼统的国风。"
+    },
+    {
+      "id": 11,
+      "prompt": "做一首赛博国风电子流行，不要堆满中国乐器，要能直接给 Suno 用。",
+      "expected_output": "先明确现代结构引擎和传统层职责；Style of Music 使用电子流行或 synthwave 作为主引擎，只选择少量传统 motif 或乐器，包含 BPM、人声、groove、编曲位置、制作质感和 Suno 控制建议。"
+    }
+  ]
+}

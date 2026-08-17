@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIGC 真人反馈"
+  short_description: "将真人反馈沉淀为可复用的 AIGC 创作改进规则库"
+  default_prompt: "使用 $aigc-feedback 处理我对本次 AIGC 交付物的反馈，并把可复用经验用于后续任务。"

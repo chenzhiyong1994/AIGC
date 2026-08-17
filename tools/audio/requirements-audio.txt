@@ -1,0 +1,11 @@
+numpy
+scipy
+librosa
+soundfile
+audioread
+mutagen
+matplotlib
+pandas
+scikit-learn
+audioflux
+tqdm

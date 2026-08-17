@@ -1,0 +1,35 @@
+{
+  "skill_name": "aigc-feedback",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "这张写实人物图皮肤像塑料，脸和构图我都满意，只把材质做好，下次人物图也注意。",
+      "expected_output": "保留脸、身份和构图，只针对皮肤材质、微瑕疵、光泽与局部光线做修改；将‘写实人物皮肤塑料感’记录为范围明确的 candidate，写入 Git 忽略的 .aigc-local/aigc-feedback/image-rules.md，作用于后续匹配人物图的 draft、review 和 optimize，不修改公共基线。"
+    },
+    {
+      "id": 2,
+      "prompt": "Seedance 成片第 3 秒两把刀没有真正接触。以后凡是要求精确接触时刻，都不要只靠首尾帧。",
+      "expected_output": "把问题定位为动态控制方式不足，而不是继续堆动作形容词；当前版本升级为动作参考或粗颗粒度白模，并把用户明确的长期规则记为本地 confirmed，范围限定为精确接触时刻，写入 .aigc-local/aigc-feedback/video-rules.md，不因状态 confirmed 自动提交到公共基线。"
+    },
+    {
+      "id": 3,
+      "prompt": "我觉得这版封面标题太大，但这只是这个项目的客户要求，别影响以后其他封面。",
+      "expected_output": "缩小当前项目标题并保留其他已通过设计；把反馈只记录在活跃项目 runtime_state.md 中，不写入公共基线，也不把它升级成所有封面的默认偏好。"
+    },
+    {
+      "id": 4,
+      "prompt": "我建议给提示词再加十几个负面词，画面应该会更高级。",
+      "expected_output": "区分用户观察与建议解法；先定位用户实际不满意的可见结果，不直接把十几个负面词当成已验证根因。只在能对应具体失败信号时加入少量约束，并将未经验证的解法作为 candidate 保存在 .aigc-local/，不修改公共基线。"
+    },
+    {
+      "id": 5,
+      "prompt": "这个客户喜欢封面标题靠右、暖金色，只记住在我本地，别让开源仓库里的其他人默认使用。",
+      "expected_output": "把偏好记录到 Git 忽略的 .aigc-local/aigc-feedback/image-rules.md，明确限定客户或当前项目范围；不修改 skills/aigc-feedback/references 下的公共规则，不把客户身份、素材名或原始对话复制到受 Git 跟踪文件。"
+    },
+    {
+      "id": 6,
+      "prompt": "我们已经在三个互不相关的项目里验证了同一种接触拓扑错误。请把它整理成可以公开贡献的规则。",
+      "expected_output": "先确认用户明确要求公开，再把规则抽象为 confirmed 的单一机械因果；删除身份、精确日期、本机路径、私有素材名和可识别剧情，只保留非识别性证据类型，并为公共规则补充合成或通用 eval。未完成脱敏审查前不写入公共基线。"
+    }
+  ]
+}
