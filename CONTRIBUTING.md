@@ -18,8 +18,8 @@
 1. 阅读根目录 [`AGENTS.md`](AGENTS.md)、[`docs/standards/skill-structure.md`](docs/standards/skill-structure.md) 和 [`docs/standards/privacy-and-publication.md`](docs/standards/privacy-and-publication.md)。
 2. 把实现细节放在最近的 Skill、reference、eval 或工具文档中，不要扩写项目路由文件。
 3. 公共新规则只接受经过匿名化的 `confirmed`：写清范围、失败信号、改进方式、作用节点和证据类型，并移除身份、精确日期、本机绝对路径、私有素材名与可识别项目叙事。
-4. 修改 `SKILL.md` 时检查 YAML frontmatter 至少包含 `name` 和 `description`。
-5. 运行与改动最接近的 eval 或脚本；无法运行时在 Pull Request 中说明原因。
+4. 修改 Skill 或文档时运行 `python tools/validate_repository.py`，检查必要字段、文件链接和 eval 数据。
+5. 按 [仓库验证](docs/standards/validation.md) 运行与改动最接近的回归；完整离线检查使用 `pwsh -NoProfile -File tools/check.ps1`。人工行为用例与自动测试分别报告，无法运行时说明原因。
 
 ## Pull Request 建议
 

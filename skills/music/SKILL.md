@@ -14,23 +14,23 @@ description: AIGC 音乐创作 skill。用于单曲、专辑、歌词、曲风�
 3. 再定音乐策略：主风格、次风格、人声、速度、配器、编曲弧线、制作质感。
 4. 如果风格来自流派手册或小众传统，就先整理成风格卡：定义、典型特征、人声/表演方式、乐器、律动、制作质感、提示标签。
 5. 如果是混合风格，只选一个主导风格和一个次级碰撞层，再分别分配给歌词、人声、节奏、乐器和混音。
-6. 先定标题和 hook，再扩展歌词。
+6. 有歌词的单曲先定标题和 hook，再扩展歌词；纯器乐与仅曲风任务跳过。
 7. 再定歌曲结构或专辑结构。
 8. 需要时写歌词，并加段落标签，控制每行长度。
 9. 单独写风格提示词，不要和歌词混在一起。
-10. 最后再映射到平台字段。
-11. 如果用户用 Suno，再补控制卡。
+10. 只有用户需要平台包时才映射字段；已经指定平台的完整单曲请求可直接使用该平台结构。
+11. 完整 Suno 单曲包或用户需要生成控制建议时补控制卡；仅歌词或仅 Style of Music 请求不追加整包。
 
 ## 按需读取
 
-- `references/audio_reference_analysis.md`：用户给了音频参考时先读这个。
-- `references/prompt_patterns.md`：歌曲和专辑模板。
-- `references/chinese_traditional_fusion.md`：国风、戏腔、传统乐器混合。
-- `references/platforms/suno.md`：用户指定 Suno 时。
-- `references/platforms/udio.md`：用户指定 Udio 时。
-- `../../references/styles/music_styles.md`：需要更丰富的风格、编曲、制作词汇时。
-- `../../references/styles/lyric_tones.md`：需要歌词人称、意象、hook 策略时。
-- `../../references/styles/album_concepts.md`：用户要专辑或 EP 概念时。
+- [用户给了音频参考时先读这个。](references/audio_reference_analysis.md)
+- [歌曲和专辑模板。](references/prompt_patterns.md)
+- [国风、戏腔、传统乐器混合。](references/chinese_traditional_fusion.md)
+- [用户指定 Suno 时。](references/platforms/suno.md)
+- [用户指定 Udio 时。](references/platforms/udio.md)
+- [需要更丰富的风格、编曲、制作词汇时。](../../references/styles/music_styles.md)
+- [需要歌词人称、意象、hook 策略时。](../../references/styles/lyric_tones.md)
+- [用户要专辑或 EP 概念时。](../../references/styles/album_concepts.md)
 
 ## 任务类型
 
@@ -75,7 +75,7 @@ description: AIGC 音乐创作 skill。用于单曲、专辑、歌词、曲风�
 - 制作质感。
 - 情绪。
 
-不要只写一个风格名字。`indie pop` 这种词不够，必须补上配器、人声、速度和制作质感。
+不要只写一个风格名字。`indie pop` 这种词不够，应补上与请求相关的配器、速度和制作质感；有声乐时再补人声。
 
 如果用户给的是小众、传统或混合风格，不要只照抄大词，而是拆成可执行控制：
 
@@ -98,44 +98,26 @@ description: AIGC 音乐创作 skill。用于单曲、专辑、歌词、曲风�
 
 ## 平台映射
 
-- 用户指定 Suno 时，返回 `Title`、`Lyrics`、`Style of Music`、`Notes`，必要时加控制卡。
-- 用户指定 Udio 时，返回 `Prompt`、`Custom Lyrics` 和生成说明，必要时建议 Manual Mode。
+平台字段按当前可用界面或官方资料核对；本地参考中的策略建议不等同于最新能力保证。以下针对完整平台包，用户仅要某个字段时只交付该字段。
+
+- 完整 Suno 包返回 `Title`、`Lyrics`、`Style of Music`、`Notes`，并按需要加控制卡。
+- 完整 Udio 包返回 `Prompt`、`Custom Lyrics` 和生成说明，必要时建议 Manual Mode。
 - 未指定平台时，用可直接粘贴到常见工具里的中性字段。
 
-## 默认输出格式
+## 输出结构
 
-```markdown
-## 音乐设定
-- 类型：
-- 主题：
-- 语言：
-- 情绪弧线：
-- 曲风：
-- 速度：
-- 人声：
-- 编曲：
+按任务选一种结构，歌词和标题只保留一个正文来源：
 
-## 歌名与 Hook
-- Title：
-- Hook task：
-- Core chorus phrase：
+| 用户请求 | 交付 |
+|---|---|
+| 仅歌词 | 标题（需要时）与带段落标签的歌词 |
+| 仅曲风 / 纯器乐方向 | 风格、速度、配器、结构和制作质感；不生成歌词或强行设计副歌句 |
+| 未指定平台的完整单曲 | 简短音乐设定、标题与 hook、歌词、独立曲风描述 |
+| 完整 Suno 包 | `Title`、`Lyrics`、`Style of Music`、`Notes` 与适用控制卡；`Lyrics` 直接承载唯一歌词正文 |
+| 完整 Udio 包 | `Prompt`、`Custom Lyrics` 和生成说明；不再并列一份相同歌词 |
+| EP / 专辑 | 概念、声音系统、曲目角色和生成方向；只有指定曲目展开完整歌词 |
 
-## 歌词
-...
-
-## 生成用字段
-### Title
-...
-
-### Lyrics
-...
-
-### Style of Music
-...
-
-### Notes
-...
-```
+需要展开示例时读取 [音乐模板](references/prompt_patterns.md) 的对应小节。用户要求的数量、语言、结构和完整程度优先，不默认同时交付中性包与平台包。
 
 ## 边界检查
 

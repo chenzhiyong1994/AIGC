@@ -42,7 +42,10 @@ $cases = @(
     @{ Name = 'accepts source-video extensions without donor exclusions'; File = 'good-video-extension-source.md'; ExpectedValid = $true },
     @{ Name = 'accepts exact seconds used to locate a video edit'; File = 'good-exact-edit-time.md'; ExpectedValid = $true },
     @{ Name = 'rejects storyboard donors without markup leakage handling'; File = 'bad-storyboard-leakage.md'; ExpectedValid = $false },
-    @{ Name = 'accepts storyboard donors with bounded roles and markup exclusions'; File = 'good-storyboard-bounded.md'; ExpectedValid = $true }
+    @{ Name = 'accepts storyboard donors with bounded roles and markup exclusions'; File = 'good-storyboard-bounded.md'; ExpectedValid = $true },
+    @{ Name = 'rejects image indices outside the platform range'; File = 'bad-image-ref-index.md'; ExpectedValid = $false; ExpectedError = '[REFERENCE-INDEX]' },
+    @{ Name = 'rejects zero oversized and overflowing media indices'; File = 'bad-media-ref-index.md'; ExpectedValid = $false; ExpectedError = '[REFERENCE-INDEX]' },
+    @{ Name = 'accepts the highest valid image video and audio indices'; File = 'good-reference-index-boundary.md'; ExpectedValid = $true }
 )
 
 $failures = [System.Collections.Generic.List[string]]::new()
@@ -54,6 +57,9 @@ foreach ($case in $cases) {
 
     if ($actualValid -ne $case.ExpectedValid) {
         $failures.Add("$($case.Name): expected valid=$($case.ExpectedValid), got valid=$actualValid. Output: $($output -join ' | ')")
+    }
+    if ($case.ExpectedError -and -not ($output -join [Environment]::NewLine).Contains($case.ExpectedError)) {
+        $failures.Add("$($case.Name): missing expected diagnostic $($case.ExpectedError). Output: $($output -join ' | ')")
     }
 }
 

@@ -36,9 +36,9 @@ AIGC Creative Skills 是一套面向创作型 AI Agent 的中文能力库，覆�
 | --- | --- | --- |
 | [`image-design`](skills/image-design/SKILL.md) | 角色设定板、封面、产品图、UI、信息图、品牌/出版视觉、分镜静帧与首尾帧 | 视觉设定、参考职责、审查摘要、唯一优化后提示词 |
 | [`aigc-video`](skills/aigc-video/SKILL.md) | Seedance 分镜、文生视频/图生视频、延长、编辑、白模与复杂动作 | 导演契约、最小充分参考集、最终视频提示词 |
-| [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | 审看图片、提示词或外部成片，定位失败并修正 | 失败层判断、修正版、可复用反馈规则 |
-| [`music`](skills/music/SKILL.md) | 单曲、EP/专辑、歌词、曲风、Suno/Udio 字段、音频参考分析 | 创作简述、歌词/结构、风格提示词、平台字段 |
-| [`netease-music-*`](skills/netease-music-assistant/SKILL.md) | 网易云 CLI 安装、搜索、播放与偏好推荐 | 安装指引或可执行的音乐助手流程 |
+| [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | 审看图片、提示词或外部成片，定位失败并修正 | 失败层判断与修正版；有复用价值或明确要求时才记录本地学习 |
+| [`music`](skills/music/SKILL.md) | 单曲、EP/专辑、歌词、曲风、Suno/Udio 字段、音频参考分析 | 只交付当前请求需要的歌词、曲风、结构或平台字段 |
+| [`netease-music-*`](skills/netease-music-assistant/SKILL.md) | 网易云 CLI 安装、实际可用的搜索/播放命令与偏好推荐 | 安装指引或可执行的音乐助手流程 |
 
 图片与视频能力共享一套[审查与优化闭环](references/quality-guides/%E5%AE%A1%E6%9F%A5%E4%B8%8E%E4%BC%98%E5%8C%96%E9%97%AD%E7%8E%AF.md)。视频能力目前对 Seedance 的素材引用、动作导演、首尾帧连续性和信息经济做了较细的约束；音乐能力则把歌词、风格、编曲和平台字段分开，便于继续迭代。
 
@@ -101,7 +101,7 @@ cd AIGC
 └── tools/audio/            # 音频参考的客观特征分析工具
 ```
 
-公开仓库只保留可复用能力、标准与紧凑 eval。一次性作品、生成日志、本地凭证、虚拟环境和历史工作目录不会纳入版本控制。
+版本控制只维护可复用能力、标准与紧凑 eval。`output/` 是本地任务目录，不进入 Git 或开源发布；即使强制暂存，仓库校验也会报错。取消追踪不删除本地文件，也不抹除旧提交中的产物；发布前仍须检查历史边界。保存与清理规则见 [输出归档标准](docs/standards/output-archive.md)。
 
 反馈学习分成两层：仓库内只有经过匿名化和复用审查的 `confirmed` 公共基线；你自己的偏好、客户反馈、单次项目证据和所有 `candidate` 写入 Git 忽略的 `.aigc-local/`。这样可以在本机持续学习，又不会让某个使用者的审美和项目语境改变其他人的默认行为。规则提升与发布检查见[隐私与公开发布标准](docs/standards/privacy-and-publication.md)。
 
@@ -135,6 +135,8 @@ python -m venv .venv-audio
 - 如果发现仓库中可能存在敏感信息，请按照 [`SECURITY.md`](SECURITY.md) 私下报告，不要在公开 Issue 中粘贴凭证。
 
 ## 参与共建
+
+本地维护可运行 `pwsh -NoProfile -File tools/check.ps1`；环境要求、聚焦命令及自动检查的覆盖边界见 [仓库验证](docs/standards/validation.md)。
 
 如果你也在和生成模型打交道，欢迎贡献能够被验证的失败案例、平台规则更新、紧凑 eval，或一个更清楚的控制方式。提交前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

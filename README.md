@@ -36,9 +36,9 @@ This repository offers a lightweight, practical alternative:
 | --- | --- | --- |
 | [`image-design`](skills/image-design/SKILL.md) | Character sheets, covers, product images, UI, infographics, brand/editorial visuals, storyboard stills, and boundary frames | Visual direction, reference responsibilities, review summary, and one optimized prompt |
 | [`aigc-video`](skills/aigc-video/SKILL.md) | Seedance storyboards, text/image-to-video, extensions, edits, motion studies, and complex action | Director contract, minimal reference set, and final video prompt |
-| [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | Reviewing images, prompts, or external renders and correcting failures | Failure-layer diagnosis, corrected version, and reusable feedback rule |
-| [`music`](skills/music/SKILL.md) | Singles, EPs/albums, lyrics, style direction, Suno/Udio fields, and audio-reference analysis | Creative brief, lyrics/structure, style prompt, and platform fields |
-| [`netease-music-*`](skills/netease-music-assistant/SKILL.md) | NetEase Cloud Music CLI setup, search, playback, and preference-aware recommendations | Setup guidance or an executable music-assistant workflow |
+| [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | Reviewing images, prompts, or external renders and correcting failures | Failure diagnosis and correction; local learning only when reusable or requested |
+| [`music`](skills/music/SKILL.md) | Singles, EPs/albums, lyrics, style direction, Suno/Udio fields, and audio-reference analysis | Only the requested lyrics, style, structure, or platform fields |
+| [`netease-music-*`](skills/netease-music-assistant/SKILL.md) | NetEase Cloud Music CLI setup, available search/playback commands, and preference-aware recommendations | Setup guidance or an executable music-assistant workflow |
 
 Image and video work share a common [review and optimization loop](references/quality-guides/%E5%AE%A1%E6%9F%A5%E4%B8%8E%E4%BC%98%E5%8C%96%E9%97%AD%E7%8E%AF.md). Video workflows add detailed constraints for Seedance reference use, action direction, boundary-frame continuity, and information economy. Music workflows keep lyrics, style, arrangement, and platform-specific fields separate so each layer can evolve independently.
 
@@ -111,7 +111,7 @@ The workflow is intentionally compact. A simple task may produce only one prompt
 └── tools/audio/            # Objective audio-reference analysis tools
 ```
 
-The public repository contains reusable capabilities, standards, and compact evals only. One-off works, generation logs, local credentials, virtual environments, and historical working directories stay out of version control.
+The public repository contains reusable capabilities, standards, and compact evals only. `output/` is for local tasks and must stay out of Git and public releases; the repository validator rejects tracked output files, including force-added files. Untracking preserves local files but does not remove artifacts from older commits. See the [output archive standard](docs/standards/output-archive.md) for storage and history boundaries.
 
 Feedback learning has two layers. The repository tracks only anonymized, reviewed `confirmed` baselines. Personal preferences, client feedback, one-off project evidence, and every `candidate` rule live in Git-ignored `.aigc-local/`. This allows local learning without changing defaults for everyone else. See the [privacy and public-release standard](docs/standards/privacy-and-publication.md) for promotion and publication checks.
 
@@ -145,6 +145,8 @@ Audio decoding depends on a locally available FFmpeg installation. Reference aud
 - If you discover potentially sensitive information, follow [`SECURITY.md`](SECURITY.md) and report it privately instead of pasting credentials into a public issue.
 
 ## Contributing
+
+Run `pwsh -NoProfile -File tools/check.ps1` for the offline repository checks. See [repository validation](docs/standards/validation.md) for prerequisites, focused commands, and the distinction between automated tests and manual behavior scenarios.
 
 Contributions are welcome: verifiable failure cases, platform-rule updates, compact evals, and clearer control methods are especially useful. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a change.
 

@@ -16,6 +16,14 @@ function ConvertTo-NormalizedImageRef {
     return "@图片$number"
 }
 
+function Test-ReferenceIndex {
+    param([string]$Reference, [int]$Limit)
+
+    $number = [regex]::Match($Reference, '\d+').Value
+    $index = 0
+    return [int]::TryParse($number, [ref]$index) -and $index -ge 1 -and $index -le $Limit
+}
+
 function Test-ImageSignature {
     param(
         [string]$ImagePath,
@@ -339,6 +347,18 @@ $promptAudioRefs = @(
         Sort-Object -Unique
 )
 
+foreach ($referenceSet in @(
+    @{ Refs = $promptImageRefs; Limit = 30 },
+    @{ Refs = $promptVideoRefs; Limit = 10 },
+    @{ Refs = $promptAudioRefs; Limit = 10 }
+)) {
+    foreach ($ref in $referenceSet.Refs) {
+        if (-not (Test-ReferenceIndex -Reference $ref -Limit $referenceSet.Limit)) {
+            $errors.Add("[REFERENCE-INDEX] $ref must use an index from 1 to $($referenceSet.Limit)")
+        }
+    }
+}
+
 if ($promptImageRefs.Count -gt 30) {
     $errors.Add("[REFERENCE-LIMIT] Final video prompt uses $($promptImageRefs.Count) image references; Seedance allows at most 30")
 }
@@ -368,6 +388,9 @@ if ($mappingSection.Success) {
 
     foreach ($row in $mappingRows) {
         $ref = ConvertTo-NormalizedImageRef $row.Groups['ref'].Value
+        if (-not (Test-ReferenceIndex -Reference $ref -Limit 30)) {
+            $errors.Add("[REFERENCE-INDEX] Upload mapping $ref must use an index from 1 to 30")
+        }
         $asset = $row.Groups['asset'].Value.Trim().Trim('`')
         $status = $row.Groups['status'].Value.Trim().Trim('`')
         $role = $row.Groups['role'].Value.Trim()

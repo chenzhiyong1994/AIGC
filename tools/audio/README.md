@@ -10,7 +10,7 @@
 .venv-audio\Scripts\python.exe
 ```
 
-已安装的核心库见 `requirements-audio.txt`。
+依赖声明见 `requirements-audio.txt`，不代表当前机器已经安装。建环境与安装命令见 [项目 README](../../README.zh-CN.md#本地音频分析可选)。
 
 音频解码需要本机可用的 ffmpeg。Windows 可以通过 winget 安装：
 
@@ -23,7 +23,7 @@ winget install Gyan.FFmpeg
 ## 使用
 
 ```powershell
-.venv-audio\Scripts\python.exe tools\audio\analyze_reference.py path\to\reference.mp3 --out output\audio-analysis\reference.json
+.venv-audio\Scripts\python.exe tools\audio\analyze_reference.py path\to\reference.mp3 --out output\<project-slug>\music\reference-analysis.json
 ```
 
 输出字段包括：

@@ -30,6 +30,8 @@ skills/<domain>/
 - 需要读取哪些 reference
 - 输出边界
 
+已有 `image-design` / `music` 目录分别使用 `aigc-image-design` / `aigc-music` 作为 frontmatter 名称，保留这些既有标识符；eval 的 `skill_name` 与 frontmatter 一致。新增 Skill 默认目录与名称一致。验证方法见 [仓库验证](validation.md)。
+
 不要在 `SKILL.md` 里塞长案例、长平台说明或完整审稿清单。图片与视频 Skill 只保留节点和读取路由，共享细节以 `references/quality-guides/审查与优化闭环.md` 为单一事实来源；Seedance 特有的主结果、控制预算、时空因果与参考污染门禁放在 `skills/aigc-video/references/prompt-quality-gates.md`。
 
 长 reference 必须按任务条件路由：平台参数、复杂动作导演层和多图控制层只在相关任务中完整读取；简单 prompt-only 不得为了“全面”加载全部参考。按领域拆分的真人反馈规则也只加载当前领域。
@@ -43,6 +45,21 @@ skills/<domain>/
 `platforms/<platform>.md`：平台适配说明。
 
 不为每个领域重复创建 `quality_check.md`。共享审查与优化规则统一维护在 `references/quality-guides/审查与优化闭环.md`；平台或领域特有的高风险项仍放在最近的 reference。
+
+## 知识分层与单一事实来源
+
+同一条知识只在最接近事实的位置维护正文，其他层只做路由，不复制展开：
+
+| 层级 | 负责什么 | 不负责什么 |
+|---|---|---|
+| `SKILL.md` | 触发范围、核心流程、读取路由、输出边界 | 长案例、完整检查表、单次项目结论 |
+| 领域 `references/` | 平台事实、稳定机制、质量门禁、可复用操作方法 | 当前任务版本、逐字用户反馈 |
+| `aigc-feedback/references/` | 经匿名化审查的 `confirmed` 公共反馈基线 | 重复通用门禁、把单次题材扩成全局偏好 |
+| `references/*-samples/` | 用户确认的静态视觉证据、样本职责和选择索引 | 视频时间轴、动作轨迹、运镜保证、默认上传清单 |
+| `.aigc-local/` | 个人偏好、所有 `candidate` 与本地证据；Git 忽略 | 自动改变公共默认规则 |
+| `output/<project-slug>/` | 当前任务资产、唯一活跃提示词、状态和最新反馈 | 跨项目规范、默认模板、长期素材库 |
+
+写回时按事实类型选择唯一落点：平台事实进入权威指南；跨任务稳定机制进入最近的领域 reference；真人反馈优先留在已有的当前 `runtime_state.md`，没有状态文件时留在当前交付或会话；可复用时先进入已忽略的 `.aigc-local/`；公开贡献遵循 [隐私与公开发布标准](privacy-and-publication.md)；只有用户明确确认的静态图片才能进入样本库。任务实例不得反向成为全局默认，样本图也不得因为“已确认优质”自动成为视频控制素材。
 
 ## Eval
 

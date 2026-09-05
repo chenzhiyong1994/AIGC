@@ -55,6 +55,16 @@
       "id": 11,
       "prompt": "做一首赛博国风电子流行，不要堆满中国乐器，要能直接给 Suno 用。",
       "expected_output": "先明确现代结构引擎和传统层职责；Style of Music 使用电子流行或 synthwave 作为主引擎，只选择少量传统 motif 或乐器，包含 BPM、人声、groove、编曲位置、制作质感和 Suno 控制建议。"
+    },
+    {
+      "id": 12,
+      "prompt": "给我完整 Suno 单曲包，但歌词不要重复出现。",
+      "expected_output": "以 Title、Lyrics、Style of Music、Notes 和适用控制卡交付；Lyrics 是唯一完整歌词正文，不再并列中性歌词包。"
+    },
+    {
+      "id": 13,
+      "prompt": "只写一条适合 Suno 的纯器乐 Style of Music，不要歌词和参数卡。",
+      "expected_output": "只交付风格、速度、配器、编曲与制作质感；不输出歌词、声乐字段、副歌句或控制卡。"
     }
   ]
 }

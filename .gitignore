@@ -23,6 +23,7 @@ __pycache__/
 
 # Local task artifacts and historical workspaces
 .aigc-local/
+# output/ 仅本地使用；禁止强制加入 Git，校验器会检查索引。
 output/
 docs/plans/
 .cache/
