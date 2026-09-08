@@ -6,6 +6,8 @@
 
 > Compile ambiguous creative ideas into executable, reviewable, and reusable generation contracts.
 
+**[Visit the project homepage ↗](https://chenzhiyong1994.github.io/AIGC/)** · Explore the creative toolkit, workflow, and copyable task examples. The homepage is in Chinese.
+
 [![License](https://img.shields.io/github/license/chenzhiyong1994/AIGC?style=flat-square)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/chenzhiyong1994/AIGC?style=flat-square)](https://github.com/chenzhiyong1994/AIGC/commits/main)
 [![Docs](https://img.shields.io/badge/docs-English-1677ff?style=flat-square)](README.md)
@@ -107,6 +109,7 @@ The workflow is intentionally compact. A simple task may produce only one prompt
 │   ├── music/
 │   └── netease-music-*/
 ├── references/             # Cross-Skill style and quality references
+├── site/                   # GitHub Pages homepage (static, no build dependencies)
 ├── docs/standards/         # Skill structure and task-archive standards
 └── tools/audio/            # Objective audio-reference analysis tools
 ```
@@ -147,6 +150,8 @@ Audio decoding depends on a locally available FFmpeg installation. Reference aud
 ## Contributing
 
 Run `pwsh -NoProfile -File tools/check.ps1` for the offline repository checks. See [repository validation](docs/standards/validation.md) for prerequisites, focused commands, and the distinction between automated tests and manual behavior scenarios.
+
+The project homepage deploys automatically with GitHub Pages. See [homepage maintenance](docs/standards/project-homepage.md) for page files, local preview, and deployment details.
 
 Contributions are welcome: verifiable failure cases, platform-rule updates, compact evals, and clearer control methods are especially useful. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a change.
 

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>AIGC Creative Skills — 让灵感落地，让创作可复用</title>
+  <meta name="description" content="面向创作型 AI Agent 的开源中文能力库。把图片、视频和音乐创意转化为可执行、可审查、可复用的创作方案。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIGC Creative Skills — 让灵感落地，让创作可复用">
+  <meta property="og:description" content="图片设计 · 视频分镜 · 音乐创作 · 真实反馈。为每一次灵感，找到清楚的下一步。">
+  <meta property="og:url" content="https://chenzhiyong1994.github.io/AIGC/">
+  <meta property="og:image" content="https://chenzhiyong1994.github.io/AIGC/assets/cloud-bridge.webp">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://chenzhiyong1994.github.io/AIGC/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="AIGC Creative Skills 首页"><span class="brand-symbol" aria-hidden="true">a<span>i</span></span><span>AIGC<span class="brand-sub">CREATIVE SKILLS</span></span></a>
+    <nav aria-label="主导航">
+      <a href="#capabilities">创作能力</a>
+      <a href="#process">工作方式</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <a class="repo-link" href="https://github.com/chenzhiyong1994/AIGC">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN SOURCE · 为创作而构建</p>
+        <h1 id="hero-title">让灵感落地。<br>让创作<span class="highlight">可复用<svg viewBox="0 0 290 15" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q140 -2 287 8"/></svg></span>。</h1>
+        <p class="hero-description">把模糊的创意，变成清楚的创作方案。<br>一套面向 AI Agent 的中文能力库，连接图片、视频、音乐，以及每一次真实反馈。</p>
+        <div class="hero-actions"><a class="button primary" href="#start">开始一次创作 <span aria-hidden="true">↗</span></a><a class="text-link" href="#capabilities">探索能力库 <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-note"><span>中文工作流</span><span>按需加载</span><span>Apache 2.0</span></div>
+      </div>
+      <figure class="hero-visual">
+        <div class="visual-top"><span><span class="small-cross" aria-hidden="true">✳</span> IDEA → DIRECTION → CREATION</span><span>FIG. 01</span></div>
+        <div class="image-frame">
+          <img src="assets/cloud-bridge.webp" alt="两位行者相扶走过云海上的断桥，远处巨塔沐浴在金色天光中" width="1915" height="821" fetchpriority="high">
+          <div class="frame-corner top-left" aria-hidden="true"></div><div class="frame-corner bottom-right" aria-hidden="true"></div>
+          <span class="image-label">想象有边界，世界才成立。</span>
+        </div>
+        <figcaption><span><strong>断桥同行</strong> / 东方巨构视觉样本</span><span>STATIC IMAGE STUDY</span></figcaption>
+        <span class="visual-sticker" aria-hidden="true">MAKE<br>IDEAS<br><span>REAL ↗</span></span>
+      </figure>
+    </section>
+
+    <div class="principle-strip wrap"><p>好的创作，从清楚的控制开始。</p><div><span>可执行</span><span class="strip-mark" aria-hidden="true">✳</span><span>可审查</span><span class="strip-mark" aria-hidden="true">✳</span><span>可复用</span></div></div>
+
+    <section class="capabilities wrap section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE TOOLKIT</p><h2 id="capabilities-title">一个想法，多种表达。</h2></div><p>从第一张图到最后一个镜头，<br>选择当前任务需要的能力。</p></div>
+      <div class="primary-skills">
+        <a class="skill-card image-skill" href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/image-design/SKILL.md">
+          <div class="card-top"><span class="mono">01 / IMAGE</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="skill-art image-art" aria-hidden="true"><div></div><div></div><span>✳</span></div>
+          <h3>把画面想清楚</h3><p>角色、产品、封面与视觉设定。从构图到参考职责，形成一条可执行的图片提示词。</p><div class="card-bottom"><span>图片设计</span><code>image-design</code></div>
+        </a>
+        <a class="skill-card video-skill" href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/aigc-video/SKILL.md">
+          <div class="card-top"><span class="mono">02 / VIDEO</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="skill-art video-art" aria-hidden="true"><span>01</span><span>02</span><span>03</span><i></i></div>
+          <h3>让镜头有因果</h3><p>分镜、动作、空间与声音。理清参考素材和镜头连续性，交付结构化的导演提示词。</p><div class="card-bottom"><span>视频创作</span><code>aigc-video</code></div>
+        </a>
+        <a class="skill-card music-skill" href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/music/SKILL.md">
+          <div class="card-top"><span class="mono">03 / MUSIC</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="skill-art music-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>给情绪一个声场</h3><p>从单曲到 EP，从歌词到编曲。拆开结构、风格与平台字段，保留继续创作的空间。</p><div class="card-bottom"><span>音乐创作</span><code>music</code></div>
+        </a>
+      </div>
+      <div class="support-skills">
+        <a href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/aigc-feedback/SKILL.md"><span class="support-icon" aria-hidden="true">↻</span><div><h3>让真实反馈，成为下一次的经验</h3><p>审看真实产物，定位失败，沉淀有适用范围的规则。</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/netease-music-cli/SKILL.md"><span class="support-icon" aria-hidden="true">♫</span><div><h3>让音乐探索，融入创作日常</h3><p>通过网易云 CLI 搜索、播放，探索更多声音参考。</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="process-section" id="process" aria-labelledby="process-title"><div class="wrap section">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE METHOD</p><h2 id="process-title">从灵感，到有据可循。</h2></div><p>用最少充分的控制，<br>让每一次迭代都有意义。</p></div>
+      <ol class="process-steps">
+        <li><div class="step-line"><span>01</span><span aria-hidden="true">→</span></div><h3>定义结果</h3><p>说清用途、主体与结束状态，把期待变成可观察的验收标准。</p></li>
+        <li><div class="step-line"><span>02</span><span aria-hidden="true">→</span></div><h3>分配控制</h3><p>选择领域 Skill，按需读取参考，让每份素材承担明确职责。</p></li>
+        <li><div class="step-line"><span>03</span><span aria-hidden="true">→</span></div><h3>审查与修正</h3><p>根据证据检查初稿，做最小修正，交付一个清楚的最终版本。</p></li>
+        <li><div class="step-line"><span>04</span><span aria-hidden="true">↗</span></div><h3>反馈与复用</h3><p>从真实反馈中提炼适用范围，让经验帮助下一次相似的创作。</p></li>
+      </ol>
+      <div class="process-note"><span class="status-dot" aria-hidden="true"></span><p>设计与执行各有边界。真实图片、视频和音乐生成取决于可用工具；没有生成结果时，明确交付设计或提示词。</p></div>
+    </div></section>
+
+    <section class="start-section wrap section" id="start" aria-labelledby="start-title">
+      <div class="start-copy"><p class="eyebrow">03 / START CREATING</p><h2 id="start-title">下一步，<br>从你的想法开始。</h2><p>克隆仓库，在支持项目指令的 AI Agent 中打开。<code>AGENTS.md</code> 会把创作任务路由到对应的能力入口。</p>
+        <div class="clone-block"><div><span class="mono">TERMINAL</span><button class="copy-button" type="button" data-copy="clone-command" hidden>复制命令</button></div><pre id="clone-command">git clone https://github.com/chenzhiyong1994/AIGC.git
+cd AIGC</pre></div>
+        <a class="text-link" href="https://github.com/chenzhiyong1994/AIGC#quick-start">阅读完整使用指南 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="example-panel">
+        <div class="example-heading"><span class="mono">YOUR FIRST CREATIVE BRIEF</span><span aria-hidden="true">↗</span></div>
+        <div class="example-choices" role="group" aria-label="选择任务示例" hidden><button type="button" data-example="image" aria-pressed="true">图片设计</button><button type="button" data-example="video" aria-pressed="false">视频分镜</button><button type="button" data-example="music" aria-pressed="false">音乐创作</button></div>
+        <label for="example-prompt" id="example-label">试着把这段需求交给 Agent</label>
+        <textarea id="example-prompt" readonly spellcheck="false">请完整读取 skills/image-design/SKILL.md，并只加载当前任务需要的 references。
+
+为一款东方木质香水设计 3:4 产品海报。以晨光、木纹和通透玻璃表现安静的气质，留出品牌文字空间。先交付视觉方案和最终提示词，不实际生图。</textarea>
+        <div class="example-footer"><a id="example-entry" href="https://github.com/chenzhiyong1994/AIGC/blob/main/skills/image-design/SKILL.md">查看 Skill <span aria-hidden="true">↗</span></a><button class="button primary" type="button" data-copy="example-prompt" hidden>复制任务示例 <span aria-hidden="true">↗</span></button></div>
+        <p class="example-note">这是交给 Agent 的起始需求；本页不调用生成服务。</p>
+        <noscript><p class="example-note">可直接选择并复制上方示例。更多任务示例见仓库使用指南。</p></noscript>
+      </div>
+    </section>
+    <section class="contribute wrap" aria-labelledby="contribute-title"><div><p class="eyebrow">BUILT IN THE OPEN</p><h2 id="contribute-title">把你的经验，带回创作现场。</h2><p>一个可复现的失败，一条更清楚的规则，都能让这个能力库更好。</p></div><a class="button secondary" href="https://github.com/chenzhiyong1994/AIGC/blob/main/CONTRIBUTING.md">参与共建 <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="#">AIGC <span>CREATIVE SKILLS</span></a><p>让每一次创作，都留下可复用的经验。</p><div><a href="https://github.com/chenzhiyong1994/AIGC">GitHub ↗</a><a href="https://github.com/chenzhiyong1994/AIGC/blob/main/LICENSE">Apache 2.0</a></div></footer>
+  <div class="toast" id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>

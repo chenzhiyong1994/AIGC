@@ -6,6 +6,8 @@
 
 > 把模糊创意编译成可执行、可审查、可复用的生成契约。
 
+**[访问项目主页 ↗](https://chenzhiyong1994.github.io/AIGC/)** · 浏览创作能力、工作方式和可复制的任务示例。
+
 [![License](https://img.shields.io/github/license/chenzhiyong1994/AIGC?style=flat-square)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/chenzhiyong1994/AIGC?style=flat-square)](https://github.com/chenzhiyong1994/AIGC/commits/main)
 [![English docs](https://img.shields.io/badge/docs-English-1677ff?style=flat-square)](README.md)
@@ -97,6 +99,7 @@ cd AIGC
 │   ├── music/
 │   └── netease-music-*/
 ├── references/             # 跨 Skill 的风格与质量参考
+├── site/                   # GitHub Pages 项目主页（纯静态，无构建依赖）
 ├── docs/standards/         # Skill 结构和任务归档标准
 └── tools/audio/            # 音频参考的客观特征分析工具
 ```
@@ -137,6 +140,8 @@ python -m venv .venv-audio
 ## 参与共建
 
 本地维护可运行 `pwsh -NoProfile -File tools/check.ps1`；环境要求、聚焦命令及自动检查的覆盖边界见 [仓库验证](docs/standards/validation.md)。
+
+项目主页通过 GitHub Pages 自动发布；页面文件、本地预览和部署方式见 [主页维护说明](docs/standards/project-homepage.md)。
 
 如果你也在和生成模型打交道，欢迎贡献能够被验证的失败案例、平台规则更新、紧凑 eval，或一个更清楚的控制方式。提交前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
