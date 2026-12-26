@@ -16,6 +16,7 @@
 
 - 图片设计、提示词或实际生图：[skills/image-design/SKILL.md](skills/image-design/SKILL.md)；Codex 中的真实位图生成交给运行时 `imagegen`，其他环境使用等价适配器。
 - 视频分镜、关键帧/首尾帧、图生视频或文生视频提示词：[skills/aigc-video/SKILL.md](skills/aigc-video/SKILL.md)。
+- 本地视频拆镜、双片对照、模板换料、可视化试剪和增量导出：[skills/video-production/SKILL.md](skills/video-production/SKILL.md)。
 - 收到图片、图片提示词、视频提示词或外部成片的真人评价与修改建议：[skills/aigc-feedback/SKILL.md](skills/aigc-feedback/SKILL.md)。
 - 歌曲、歌词、曲风、单曲、EP 或专辑设计：[skills/music/SKILL.md](skills/music/SKILL.md)。
 - 安装或配置网易云 CLI：[skills/ncm-cli-setup/SKILL.md](skills/ncm-cli-setup/SKILL.md)。

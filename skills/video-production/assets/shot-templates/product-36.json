@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 1920,
+  "height": 1080,
+  "rate": "30/1",
+  "frames": 1080,
+  "slots": [
+    {"id":"object","start":0,"end":115,"label":"展示实物细节，让合拢动作形成镜头入口"},
+    {"id":"reveal","start":115,"end":228,"label":"从入口展开产品，收拢到一项操作"},
+    {"id":"action","start":228,"end":396,"label":"操作、确认反馈和结果都留出读数时间"},
+    {"id":"choice","start":396,"end":564,"label":"从多项选择推进一个真实例子"},
+    {"id":"trend","start":564,"end":675,"label":"用空间变化带出界面中的趋势"},
+    {"id":"result","start":675,"end":841,"label":"让累积结果落定，保留关键数字"},
+    {"id":"close","start":841,"end":1080,"label":"连续展示结果，再停在品牌标识"}
+  ]
+}

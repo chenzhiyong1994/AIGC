@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "rate": "30/1",
+  "frames": 360,
+  "slots": [
+    {"id":"A-in","start":0,"end":50,"label":"第一人转向镜头"},
+    {"id":"A-out","start":50,"end":90,"label":"题字与第一、二人交接"},
+    {"id":"B-in","start":90,"end":140,"label":"第二人接住运动方向"},
+    {"id":"B-out","start":140,"end":180,"label":"题字与第二、三人交接"},
+    {"id":"C-in","start":180,"end":230,"label":"第三人转向镜头"},
+    {"id":"C-out","start":230,"end":270,"label":"题字与第三、四人交接"},
+    {"id":"D-in","start":270,"end":320,"label":"第四人接住运动方向"},
+    {"id":"D-out","start":320,"end":360,"label":"题字后回到第一人，检查循环接缝"}
+  ]
+}

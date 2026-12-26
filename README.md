@@ -37,6 +37,7 @@ This repository offers a lightweight, practical alternative:
 | Entry point | Best suited for | Default deliverable |
 | --- | --- | --- |
 | [`image-design`](skills/image-design/SKILL.md) | Character sheets, covers, product images, UI, infographics, brand/editorial visuals, storyboard stills, and boundary frames | Visual direction, reference responsibilities, review summary, and one optimized prompt |
+| [`video-production`](skills/video-production/SKILL.md) | Local shot detection, side-by-side comparison, template reuse and visual editing | A browser timeline, edit decisions and incremental MP4 exports |
 | [`aigc-video`](skills/aigc-video/SKILL.md) | Seedance storyboards, text/image-to-video, extensions, edits, motion studies, and complex action | Director contract, minimal reference set, and final video prompt |
 | [`aigc-feedback`](skills/aigc-feedback/SKILL.md) | Reviewing images, prompts, or external renders and correcting failures | Failure diagnosis and correction; local learning only when reusable or requested |
 | [`music`](skills/music/SKILL.md) | Singles, EPs/albums, lyrics, style direction, Suno/Udio fields, and audio-reference analysis | Only the requested lyrics, style, structure, or platform fields |
@@ -45,6 +46,10 @@ This repository offers a lightweight, practical alternative:
 Image and video work share a common [review and optimization loop](references/quality-guides/%E5%AE%A1%E6%9F%A5%E4%B8%8E%E4%BC%98%E5%8C%96%E9%97%AD%E7%8E%AF.md). Video workflows add detailed constraints for Seedance reference use, action direction, boundary-frame continuity, and information economy. Music workflows keep lyrics, style, arrangement, and platform-specific fields separate so each layer can evolve independently.
 
 When a user asks for examples—or when the task involves template-heavy work such as UI, infographics, typography posters, brand touchpoints, or product breakdowns—image tasks can query a pinned, text-only snapshot of the [`awesome-gpt-image-2` material library](skills/image-design/references/external-style-library.md). The adapter caches templates and case indexes only, never images. Third-party cases are treated as research references, while final prompts still pass through this project's control and quality loop.
+
+## Edit a local video
+
+[Try caption placement](https://chenzhiyong1994.github.io/AIGC/#sample) on a still image. To edit your own footage, [set up the shot tools](skills/video-production/references/shot-lab.md) and [open the local editor](skills/video-production/references/shot-studio.md). Preview offline, save your edits as JSON, then render from the original media on your computer. Keep generated files in `output/`.
 
 ## Quick start
 
@@ -105,6 +110,7 @@ The workflow is intentionally compact. A simple task may produce only one prompt
 ├── skills/                 # Directly usable domain capabilities
 │   ├── image-design/
 │   ├── aigc-video/
+│   ├── video-production/
 │   ├── aigc-feedback/
 │   ├── music/
 │   └── netease-music-*/

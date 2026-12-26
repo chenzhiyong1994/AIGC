@@ -15,6 +15,8 @@ try {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     python -m unittest discover -s tools/evals -p 'test_*.py'
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    python -B -m unittest discover -s skills/video-production/evals -p 'test_*.py'
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     node --test skills/image-design/evals/test_awesome_gpt_image_2.mjs
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     pwsh -NoProfile -File skills/aigc-video/evals/test_validate_prompt_quality.ps1

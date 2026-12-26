@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'nonce-@@NONCE@@'; style-src 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' file:; connect-src 'self'">
+<link rel="icon" href="data:,"><title>镜头工作台</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#16191d;--line:#333940;--ink:#eef1ef;--dim:#adb8bc;--mint:#8be5c7;--alert:#ffc389;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#101215;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1560px,96%);margin:auto}
+header,footer,.row,.bar,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header{padding:16px 0 14px}h1,h2,h3,p{margin:0}h1{font-size:19px;line-height:1.35}h2{font-size:15px}h3{font-size:14px;font-weight:550;overflow-wrap:anywhere}
+.name{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.name span{font:600 13px/1.45 var(--mono);letter-spacing:.08em;color:var(--mint);border-right:1px solid #45514d;padding-right:16px}
+button,select,input,textarea{background:#24282e;color:var(--ink);border:1px solid #3a4047;border-radius:6px;padding:7px 10px;font:inherit;min-width:0}
+button,select{cursor:pointer}button:not(:disabled):hover,select:hover{background:#343a40;border-color:var(--dim)}
+button.primary,button.primary:hover{background:var(--mint);color:#10271e;font-weight:650;border-color:var(--mint)}
+button[aria-pressed=true]{background:#263e36;border-color:#55836f;color:var(--mint)}
+button:disabled{opacity:.44;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffde8b;outline-offset:2px}
+input,textarea,select{max-width:100%;width:100%}input[type=range]{cursor:pointer;accent-color:var(--mint);padding:0;margin:0;height:18px}
+textarea{resize:vertical;display:block;min-height:52px}label,small,.dim,summary,footer{color:var(--dim);font-size:12px}
+output,time,.num{font:13px/1.45 var(--mono);font-variant-numeric:tabular-nums}output,a,.mint{color:var(--mint)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:12px}
+section,aside{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+.viewer{display:flex;flex-direction:column;overflow:hidden}
+.controls,.viewer>.bar{padding:10px 14px}
+.viewer button,aside button{padding:5px 10px;font-size:13px}
+#canvas{display:flex;align-items:center;justify-content:center;flex:1;min-height:200px;background:#07090b}
+#scene{position:relative;max-width:100%;overflow:hidden;background:black;isolation:isolate}
+video{width:100%;height:100%;object-fit:contain;display:block}
+#guides{pointer-events:none;position:absolute;inset:4%;border:1px dashed #ffffff85}
+#subtitle{position:absolute;display:block;touch-action:none;transform:translate(-50%,-50%);text-align:center;white-space:pre;line-height:1.12;font-family:"Microsoft YaHei",sans-serif;color:white;cursor:grab;user-select:none;paint-order:stroke fill;-webkit-text-stroke:.12em black}
+#subtitle:hover,#subtitle:focus,#subtitle.drag{outline:1px dashed var(--mint);outline-offset:3px}
+#subtitle.drag{cursor:grabbing}
+#loadError{color:var(--alert);position:absolute;left:10%;right:10%;top:43%;text-align:center;background:#16191de6}
+#seek{display:block;margin:2px 0 9px}
+.controls button{min-width:35px}#play{min-width:64px}
+.controls select{width:auto;padding:5px}
+aside{padding:12px 15px}
+aside h3{margin:5px 0 12px}
+aside select{font-size:12px;margin:5px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:6px 0 10px}
+.counter{display:flex;margin-top:4px}
+.counter button{flex:none;padding:4px 9px;font-size:16px}
+.counter input{appearance:textfield;text-align:center;padding:4px 0;font:14px var(--mono)}
+.counter input::-webkit-inner-spin-button{appearance:none}
+.counter :first-child{border-radius:5px 0 0 5px}.counter :last-child{border-radius:0 5px 5px 0}
+.counter input{border-radius:0;border-left:none;border-right:none}
+.rule{border-top:1px solid var(--line);padding-top:11px;margin:11px 0 8px}
+#style{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:7px 0 6px}
+#style input{display:block;padding:4px 6px;margin-top:3px;font:14px var(--mono)}
+#tip{display:block;margin-top:6px}
+#risk,.warn{color:var(--alert)}
+.track{margin:12px 0;padding:12px 14px 9px}
+.track .bar{margin-bottom:10px}
+.track button{font-size:13px;padding:4px 10px}
+#rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#495258 transparent}
+#strip{display:flex;position:relative;width:max-content;min-width:100%;padding:0 0 6px}
+#strip .shot{min-width:0;padding:0;position:relative;flex:1 0 auto;border-radius:6px;background:#24292f;text-align:left;overflow:hidden;border:2px solid var(--paper)}
+.shot img{height:66px;width:100%;object-fit:cover;display:block;pointer-events:none}
+.shot b{display:block;font:12px/1.4 var(--mono);padding:3px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shot i{position:absolute;top:4px;right:4px;background:#091119d9;color:white;font:11px var(--mono);padding:2px 4px;border-radius:3px}
+#strip .shot[aria-pressed=true]{border-color:var(--mint);background:#23443a}
+#strip .shot.modified b:before{content:"● ";color:var(--alert);font-size:10px}
+#strip .shot.drop{border-left-color:#ffde8b}
+#head{pointer-events:none;width:2px;background:white;position:absolute;top:0;bottom:5px;left:0;box-shadow:0 0 5px black}
+#head:before{content:"";position:absolute;top:0;border:5px solid transparent;border-top-color:white;left:-4px}
+#summary{margin-top:7px;font-size:13px;overflow-wrap:anywhere}
+#message{padding:10px 14px;background:#22342f;border-radius:8px;margin:0 0 12px;overflow-wrap:anywhere}
+#message:empty{display:none}
+#hint{overflow-wrap:anywhere}
+#help{padding:16px;margin:10px 0;color:var(--dim)}
+#help p{margin:6px 0}
+footer{padding:3px 0 16px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ .work{grid-template-columns:minmax(0,1fr) 276px}
+ header{gap:12px}.name{gap:8px}aside{padding:10px}.viewer .bar{gap:5px}
+}
+@media(max-width:760px){
+ main,header,footer{width:94%}header{padding:12px 0}
+ .work{display:contents}main{display:flex;flex-direction:column}
+ .viewer{order:1}.track{order:2;margin:9px 0}aside{order:3;padding:14px}#help{order:4}footer{padding-top:10px}
+ .controls,.viewer>.bar,.track{padding:8px}#canvas{min-height:0}
+ .name{width:100%}nav,.row{gap:5px}nav button,.viewer button,.track button{font-size:12px;padding:6px 8px}
+ .shot img{height:50px}#meta{display:none}.controls time{font-size:12px}
+}
+</style></head>
+<body>
+<header><div class="name"><span>AIGC　/　镜头工作台</span><h1 id="title"></h1></div>
+<nav><button id="undo" disabled title="Ctrl + Z">撤销</button><button id="redo" disabled>重做</button>
+<button id="load">读入</button><input id="file" type="file" accept=".json" hidden>
+<button id="save">保存修改单</button><button class="primary" id="export">导出视频 ↗</button></nav></header>
+<main>
+<div id="message" role="status"></div>
+<div class="work">
+<section class="viewer">
+<div class="bar"><div class="row"><button id="editView" title="同一时间切回试剪">试剪</button><button id="baseView" title="同一时间对照原剪">原剪</button><span id="meta" class="dim"></span></div><small id="clock"></small></div>
+<div id="canvas"><div id="scene"><video id="film" muted playsinline preload="auto"></video>
+<div id="guides" hidden></div><span id="subtitle" hidden tabindex="0" role="button" aria-label="拖动字幕，方向键微调"></span>
+<p id="loadError" hidden>预览不可用，请检查 media 目录和浏览器解码支持。</p></div></div>
+<div class="controls">
+<input id="seek" type="range" min="0" step="1" value="0" aria-label="成片帧">
+<div class="bar"><div class="row"><button id="play" class="primary">▶ 播放</button><button id="back" aria-label="上一帧">−1</button><button id="forth" aria-label="下一帧">+1</button><button id="loop" aria-pressed="false">单镜循环</button>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><time id="time"></time></div>
+</div>
+</section>
+<aside>
+<div class="bar"><span class="mint num" id="key"></span><button id="reset">恢复本镜</button></div>
+<h3 id="label"></h3>
+<label>取材文件<select id="asset"></select></label>
+<div class="pair">
+<label>入点 · 源帧<span class="counter"><button data-nudge="in,-1" aria-label="入点减一">−</button><input id="in" type="number" min="0" step="1"><button data-nudge="in,1" aria-label="入点加一">+</button></span></label>
+<label>时长 · 成片帧<span class="counter"><button data-nudge="length,-1" aria-label="时长减一">−</button><input id="length" type="number" min="1" step="1"><button data-nudge="length,1" aria-label="时长加一">+</button></span></label>
+</div>
+<small id="range"></small>
+<div class="bar rule"><h2>字幕</h2><button id="guide" aria-pressed="false">安全区</button></div>
+<textarea rows="2" maxlength="512" id="caption" aria-label="本镜字幕" placeholder="输入字幕，再到画面上拖动"></textarea>
+<div id="style">
+<label>横向 %<input id="x" type="number" step=".1" min="0" max="100"></label>
+<label>纵向 %<input id="y" type="number" step=".1" min="0" max="100"></label>
+<label>字号 %<input id="size" type="number" step=".1" min="1" max="15"></label>
+</div>
+<small id="tip"></small><p id="risk" role="status"></p>
+</aside>
+</div>
+<section class="track">
+<div class="bar"><div class="row"><h2>镜头顺序</h2><span id="total" class="dim"></span></div>
+<div class="row"><button id="prev">上一镜</button><button id="next">下一镜</button>
+<button id="earlier">左移</button><button id="later">右移</button><button id="revert">全部还原</button></div></div>
+<div id="rail"><div id="strip"></div></div>
+<div id="summary"></div>
+</section>
+<section id="help" hidden><h2>从原素材导出 MP4</h2>
+<p id="offline">当前为离线试剪。先保存修改单，启动本机渲染后点「读入」，选刚才的 JSON，再点「导出 MP4」。同一工程也可以交给 Agent 继续处理。</p>
+<p id="launch"></p><p>成片使用原素材和工程字体。代理画面仅用于选择取材和位置，字体、断行和帧落点请用导出结果复查。导出不改原工程。</p></section>
+</main>
+<footer><span id="hint">空格 播放　← → 逐帧　L 单镜循环　·　拖动下方镜头调整顺序</span><button id="instructions">导出说明</button></footer>
+<script nonce="@@NONCE@@">
+const model=/*@@MODEL@@*/;
+/*@@EDITOR@@*/
+</script></body></html>

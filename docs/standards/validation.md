@@ -18,6 +18,9 @@ pwsh -NoProfile -File tools/check.ps1
 | 仓库检查器自身 | `python -m unittest discover -s tools/evals -p 'test_*.py'` |
 | 图片素材库脚本 | `node --test skills/image-design/evals/test_awesome_gpt_image_2.mjs` |
 | 视频引用与已编码质量门禁 | `pwsh -NoProfile -File skills/aigc-video/evals/test_validate_prompt_quality.ps1` |
+| 本地拆镜、试剪与媒体检查 | `python -B -m unittest discover -s skills/video-production/evals -p 'test_*.py'` |
+
+视频检查缺少 FFmpeg、字体或图像库时可能跳过对应测试。完整回归请使用[镜头工具环境](../../skills/video-production/references/shot-lab.md#本地环境)，另做[浏览器交互检查](../../skills/video-production/references/shot-studio.md#编辑器交互回归)。
 
 ## 结构检查范围
 

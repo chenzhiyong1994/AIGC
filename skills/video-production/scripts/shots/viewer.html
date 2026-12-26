@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:">
+<title>镜头对照</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1014;--base:#181b21;--line:#30343d;--text:#f0f2f6;--secondary:#aeb6c5;--ref:#a5baff;--cut:#69e0be;--diff:#ffb574;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+button,select{border:1px solid transparent;background:transparent;color:inherit;cursor:pointer;font:inherit;padding:5px 9px;border-radius:6px}
+button:hover,select:hover{background:#292e37}
+select{background:var(--base);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--ref);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+svg{height:20px;width:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header,.row,.transport,.meta{display:flex;gap:10px;align-items:center}
+header{border-bottom:1px solid var(--line);padding:14px 0}
+header svg{color:var(--cut);width:26px;height:26px}
+main{width:min(96%,1740px);margin:auto;padding-bottom:22px}
+h1,h2,h3,p{margin:0}
+h1,h3{font-size:17px;font-weight:600}
+h2{font-size:14px;font-weight:600}
+small,.sub,#notes{font-size:13px;color:var(--secondary)}
+.trim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.grow{flex:1}
+.nowrap{white-space:nowrap}
+.num{font:14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.stage,.bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meta{padding:11px 2px 8px}
+.meta strong{font-size:14px}
+.meta span{color:var(--secondary);font-size:12px}
+.meta .num{color:var(--text);font-size:13px}
+#left{color:var(--ref)}
+#right,#activeId{color:var(--cut)}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:41vh;object-fit:contain;background:#040405;border-radius:6px}
+.tall video{aspect-ratio:4/3;max-height:55vh}
+#alert{background:#411f20;padding:10px 15px;color:#ffd9cf;border-radius:6px;margin-top:10px}
+#help{background:var(--base);padding:12px 16px;border-radius:0 0 8px 8px}
+#help p{padding:3px 0;overflow-wrap:anywhere}
+.transport{display:grid;grid-template-columns:1fr auto 1fr;margin:12px 0 8px}
+.transport .row{gap:5px}
+.tools{justify-content:flex-end}
+#play{background:var(--cut);color:#101919;padding:9px;border-radius:50%}
+#play svg{stroke:none;fill:currentColor}
+#play:hover{background:#9dfbe0}
+#loop{display:flex;align-items:center;gap:6px}
+#loop[aria-pressed=true]{color:var(--cut);background:#183832}
+#range{position:relative;height:29px;margin:0 6px}
+#segments{position:absolute;inset:4px 0;display:flex;overflow:hidden;border-radius:4px}
+#segments i{border-right:1px solid var(--bg);background:#374050;flex-shrink:0}
+#segments i.current{background:var(--cut)}
+#scrub{position:absolute;top:0;left:-6px;width:calc(100% + 12px);height:100%;margin:0;cursor:pointer;appearance:none;background:transparent}
+#scrub::-webkit-slider-thumb{appearance:none;width:12px;height:28px;background:#fff;border:2px solid #212935;border-radius:4px}
+#scrub::-moz-range-thumb{width:10px;height:26px;background:#fff;border:1px solid #212935;border-radius:4px}
+#ticks{display:flex;justify-content:space-between;margin:2px 4px 16px;color:var(--secondary);font-size:12px}
+.bottom{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.panel{background:var(--base);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.listHeader,.detail{padding:11px 16px}
+.listHeader{border-bottom:1px solid var(--line)}
+#sort{font-size:13px;background:#22272e;padding:4px 8px}
+#shots{overflow:auto;max-height:max(184px,calc(59vh - 310px));scrollbar-color:#505968 var(--base)}
+.shot{display:grid;grid-template-columns:90px minmax(0,1fr) 80px 66px;align-items:center;width:100%;text-align:left;gap:10px;padding:10px 16px;border-radius:0;border-left:3px solid transparent}
+.shot:focus-visible{outline-offset:-3px}
+.shot .pos{color:var(--secondary);font-size:13px;text-align:right}
+.shot[aria-current=true]{background:#1b3534;border-left-color:var(--cut);color:var(--cut)}
+.diff{color:var(--diff);text-align:right}
+.detail{overflow-wrap:anywhere}
+.detail header{border:0;padding:4px 0 8px;flex-wrap:wrap}
+.detail p{margin:6px 0}
+#reason{line-height:1.6}
+#metrics{display:flex;gap:10px 20px;flex-wrap:wrap;margin:12px 0;padding:9px 0;border-block:1px solid var(--line)}
+#metrics b{margin-left:8px}
+#related button,#peak,#warnings button{color:var(--cut);padding:3px 7px;border-color:#415450}
+#warnings{color:#faca92;font-size:13px}#warnings button{margin-right:5px;color:#faca92;border-color:#835f39}
+#related button{font-family:var(--mono);margin:3px}
+#peak{margin-top:3px;font-size:13px}
+@media(max-width:960px){
+ main{width:96%}.bottom{grid-template-columns:1fr}.transport{grid-template-columns:auto 1fr}
+ .meta{gap:6px;flex-wrap:wrap}.meta .trim{display:none}.meta .num{margin-left:auto}
+ .transport>.time{display:none}.detail{grid-row:1}.stage{gap:6px}#mode{display:none}
+ #shots{max-height:280px}.detail p{margin:3px 0}#metrics{margin:8px 0}
+}
+@media(max-width:620px){
+ main{width:94%}header{padding:10px 0}.sub{font-size:12px}h1{font-size:15px}
+ .transport{grid-template-columns:1fr;margin:8px 0;gap:8px}.transport .row{justify-content:center}
+ .meta{padding:8px 0}.meta .num{font-size:12px}.meta .fps{display:none}
+ .meta strong{font-size:12px}.shot{padding:9px 10px;gap:6px;grid-template-columns:65px minmax(0,1fr) 54px}
+ .shot .pos,.listHeader small{display:none}.shot .num{font-size:12px}
+ .listHeader,.detail{padding:10px 12px}#ticks{margin-bottom:10px;font-size:11px}.detail h3{font-size:15px}
+ .tools select,.tools button{font-size:13px}header .sub{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V6h7m4 0h7v11h-7M3 17h7M12 3v17"/></svg>
+  <h1 class="trim grow" id="title">镜头对照</h1>
+  <span class="sub trim" id="mode"></span>
+  <button id="info" aria-expanded="false" aria-controls="help" class="nowrap">对照说明</button>
+</header>
+<section id="help" hidden>
+  <p id="method"></p>
+  <p>按成片时间播放，参考片在每段内按比例变速。暂停逐帧时按成片帧中点定位参考帧。方向键逐帧，空格播放或暂停，L 键切换单镜循环。</p>
+  <div id="notes"></div>
+</section>
+<p role="alert" id="alert" hidden></p>
+<div class="stage">
+  <section>
+    <div class="meta"><strong id="left">参考</strong><span class="trim grow" id="refName"></span><span class="fps" id="refFps"></span><span class="num" id="refTime"></span></div>
+    <video id="reference" muted playsinline preload="auto" aria-label="参考片"></video>
+  </section>
+  <section>
+    <div class="meta"><strong id="right">成片</strong><span class="trim grow" id="cutName"></span><span class="fps" id="cutFps"></span><span class="num" id="cutTime"></span></div>
+    <video id="target" muted playsinline preload="auto" aria-label="成片"></video>
+  </section>
+</div>
+<div class="transport">
+  <div class="time"><span id="clock" class="num"></span> <span class="sub num" id="duration"></span></div>
+  <div class="row">
+    <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7z"/></svg></button>
+    <button id="play" aria-label="播放" disabled><svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l15-9z"/></svg></button>
+    <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+  </div>
+  <div class="row tools">
+    <button id="loop" aria-pressed="false" title="循环当前镜头（L）"><svg viewBox="0 0 24 24"><path d="M3 12V9Q3 5 7 5h13m-3-3 3 3-3 3M21 12v3q0 4-4 4H4m3 3-3-3 3-3"/></svg>单镜循环</button>
+    <select id="speed" aria-label="成片速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <select id="audio" aria-label="监听音轨"><option value="off">静音</option><option value="target">听成片</option><option value="reference">听参考</option></select>
+  </div>
+</div>
+<div id="range">
+  <div id="segments" aria-hidden="true"></div>
+  <input type="range" id="scrub" aria-label="成片时间线" min="0" value="0" step="1">
+</div>
+<div class="num" id="ticks" aria-hidden="true"></div>
+<div class="bottom">
+  <section class="panel">
+    <div class="row listHeader">
+      <h2 id="count" class="grow">镜头</h2><small>入点 · 差异值</small>
+      <select id="sort" aria-label="镜头排序"><option value="time">按时间</option><option value="score">差异优先</option></select>
+    </div>
+    <div id="shots"></div>
+  </section>
+  <section class="panel detail" aria-label="当前镜头">
+    <header><span id="activeId" class="num"></span><h3 id="label" class="grow"></h3><span class="diff" id="difference"></span></header>
+    <p id="reason"></p>
+    <button id="peak" hidden>定位最大差异帧</button>
+    <div id="warnings"></div>
+    <div id="metrics" class="sub">
+      <span>运动量（参考 → 成片）<b id="motion" class="num"></b></span>
+      <span>镜长<b id="length" class="num"></b></span>
+    </div>
+    <p class="sub" id="source"></p><div id="related" class="sub"></div>
+    <p class="sub">差异值用于定位变化，画面质量请结合创作意图判断。</p>
+  </section>
+</div>
+</main>
+<script type="application/json" id="review-data">__REVIEW_JSON__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('review-data').textContent);
+const {rows,reference:R,target:T} = data;
+const ref = $('reference'), cut = $('target'), scrub = $('scrub');
+const last = T.frames - 1;
+const add = (parent, tag, text, css='') => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = css;
+  parent.append(el);
+  return el;
+};
+const mmss = s => [Math.floor(s/60), Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const stamp = s => mmss(s) + '.' + String(Math.floor(s*1000)%1000).padStart(3,'0');
+const rate = f => Number(f.toFixed(3)) + ' fps';
+const score = row => Number(row.score.toFixed(1)).toString();
+const clamp = (value, max) => Math.min(Math.max(0, value), max);
+document.title = $('title').textContent = data.title;
+$('mode').textContent = $('method').textContent = data.mode;
+$('duration').textContent = '/ ' + stamp(T.frames/T.fps);
+$('count').textContent = '镜头  ·  ' + rows.length;
+scrub.max = last;
+for (const note of data.notes || []) add($('notes'), 'p', note);
+$('info').onclick = () => {
+  $('help').hidden = !$('help').hidden;
+  $('info').setAttribute('aria-expanded', !$('help').hidden);
+};
+for (let i=0; i<=4; i++) {
+  const t = T.frames/T.fps*i/4;
+  add($('ticks'), 'span', T.frames/T.fps<4 ? t.toFixed(2)+'s' : mmss(t));
+}
+
+// Build each entry just once; sorting the list must leave the time ruler and loop unchanged.
+const entries = new Map();
+for (const row of rows) {
+  const bar = add($('segments'), 'i', '');
+  bar.style.width = 100*(row.end-row.start)/T.frames + '%';
+  const button = add($('shots'), 'button', '', 'shot');
+  button.dataset.id = row.id;
+  button.title = row.label + ' · ' + row.reason;
+  button.onclick = () => seek(row.start);
+  add(button,'span',row.id,'num trim');
+  add(button,'span',row.label,'trim');
+  add(button,'span',stamp(row.start/T.fps),'pos num');
+  add(button,'span',score(row),'diff num').setAttribute('aria-label','差异 ' + score(row));
+  entries.set(row.id,{button, bar, row});
+}
+$('sort').onchange = () => {
+  const order = $('sort').value === 'score' ? [...rows].sort((a,b)=>b.score-a.score) : rows;
+  $('shots').replaceChildren(...order.map(r => entries.get(r.id).button));
+  $('shots').scrollTop = 0;
+};
+
+let current, frame = 0, loop = false, playing = false, ready = false, animation;
+function mark(row, active) {
+  const {button,bar} = entries.get(row.id);
+  button.setAttribute('aria-current', active);
+  bar.classList.toggle('current',active);
+  if (!active) return;
+  const list = $('shots'), pos = button.getBoundingClientRect().top-list.getBoundingClientRect().top;
+  if ($('sort').value === 'time' && (pos<0 || pos+button.offsetHeight>list.clientHeight))
+    list.scrollTop += pos - list.clientHeight/3;
+}
+function selectShot(row) {
+  if (current) mark(current,false);
+  current = row;
+  mark(row,true);
+  $('activeId').textContent = row.id;
+  $('label').textContent = row.label;
+  $('difference').textContent = '差异 ' + score(row);
+  $('reason').textContent = row.reason;
+  $('peak').hidden = !Number.isInteger(row.peak);
+  $('peak').onclick = () => { stop(); seek(row.peak); };
+  $('motion').textContent = row.refMotion.toFixed(2) + ' → ' + row.motion.toFixed(2);
+  $('length').textContent = ((row.refEnd-row.refStart)/R.fps).toFixed(2) + ' → ' + ((row.end-row.start)/T.fps).toFixed(2) + ' s';
+  const start = Number.isInteger(row.sourceStart) ? '　·　' +
+    (row.clock==='normalized' ? '归一后' : '') + '入点 F' + row.sourceStart : '';
+  $('source').textContent = row.source ? '素材　' + row.source + start : '';
+  const warnings = $('warnings');
+  warnings.replaceChildren();
+  for (const [kind, frames] of [['新增切点',row.extra],['未匹配切点',row.missed]]) {
+    for(const n of frames) add(warnings,'button',kind + ' F'+n).onclick = () => { stop(); seek(n); };
+  }
+  for(const o of row.overlaps) {
+    const pair = o.shots.find(id=>id!==row.parent);
+    add(warnings,'p','与 '+pair+' 取材重叠 '+(o.end-o.first)+' 帧，检查是否有意重复。');
+  }
+  const related = (row.related || []).filter(id=>id!==row.id && entries.has(id));
+  $('related').textContent = related.length ? '同源片段　' : '';
+  for (const id of related) add($('related'),'button',id).onclick = () => seek(entries.get(id).row.start);
+}
+function setPlaying(state) {
+  playing = state;
+  $('play').setAttribute('aria-label', state ? '暂停' : '播放');
+  $('icon').setAttribute('d',state ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M6 3v18l15-9z');
+}
+function stop() {
+  setPlaying(false);
+  cancelAnimationFrame(animation);
+  cut.pause();
+  ref.pause();
+}
+function fail(message) {
+  stop();
+  $('alert').textContent = message;
+  $('alert').hidden = false;
+}
+function startVideo(video) {
+  video.play().catch(error => {
+    if (error.name !== 'AbortError') fail('浏览器无法播放视频，请检查媒体格式或尝试静音播放。');
+  });
+}
+
+// Target is the master clock. Reference runs at the rate of each mapped interval,
+// with explicit seeks at jumps or drift. Extreme ratios use sampled frames.
+function sync(position, force=false) {
+  frame = clamp(Math.floor(position), last);
+  const row = rows.find(r=>r.start<=frame && r.end>frame);
+  const changed = row !== current;
+  if (changed) selectShot(row);
+  const ratio = (row.refEnd-row.refStart)/(row.end-row.start);
+  const mapped = Math.min(row.refEnd-1e-6, row.refStart + (position-row.start)*ratio);
+  const rf = clamp(Math.floor(mapped+1e-9), R.frames-1);
+  const refRate = cut.playbackRate * ratio * T.fps/R.fps;
+  const continuous = playing && refRate>=.1 && refRate<=8;
+  const referenceTime = (continuous ? mapped : rf+.5)/R.fps;
+  const drift = Math.abs(ref.currentTime-referenceTime)*R.fps;
+  if (ready && (force || (changed && drift>.6) || (!ref.seeking && drift>(continuous ? 1.75 : .49))))
+    ref.currentTime = referenceTime;
+  if (continuous) {
+    if (ref.playbackRate !== refRate) ref.playbackRate = refRate;
+    if (ref.paused && !ref.ended) startVideo(ref);
+  } else if (!ref.paused) ref.pause();
+  scrub.value = frame;
+  const now = stamp(frame/T.fps);
+  scrub.setAttribute('aria-valuetext',now + '，第 ' + frame + ' 帧');
+  $('clock').textContent = now;
+  $('cutTime').textContent = now + '  F' + frame;
+  $('refTime').textContent = stamp(rf/R.fps) + '  F' + rf;
+}
+function seek(n) {
+  if (!ready) return;
+  const f = clamp(n,last);
+  cut.currentTime = (f+.5)/T.fps;
+  sync(f+.5,true);
+}
+function tick() {
+  if (!playing) return;
+  const pos = cut.currentTime*T.fps;
+  if (loop && pos>=current.end) seek(current.start);
+  else sync(pos);
+  animation = requestAnimationFrame(tick);
+}
+function toggle() {
+  if (!ready) return;
+  if (playing) {
+    stop();
+    seek(frame);
+    return;
+  }
+  if (frame===last) seek(loop ? current.start : 0);
+  setPlaying(true);
+  startVideo(cut);
+  tick();
+}
+function step(delta) {
+  stop();
+  seek(frame + delta);
+}
+cut.onended = () => {
+  const repeat = loop && playing;
+  stop();
+  seek(repeat ? current.start : last);
+  if (repeat) toggle();
+};
+$('play').onclick = toggle;
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('loop').onclick = () => {
+  loop = !loop;
+  $('loop').setAttribute('aria-pressed',loop);
+};
+$('speed').onchange = () => { cut.playbackRate = Number($('speed').value); };
+$('audio').onchange = () => {
+  cut.muted = $('audio').value !== 'target';
+  ref.muted = $('audio').value !== 'reference';
+};
+scrub.oninput = () => {
+  stop();
+  seek(Number(scrub.value));
+};
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input')) return;
+  if (e.code === 'Space' && e.target.matches('button:focus-visible')) return;
+  const action = {Space:toggle,ArrowLeft:()=>step(-1),ArrowRight:()=>step(1),KeyL:()=>$('loop').click()}[e.code];
+  if (action) { e.preventDefault(); action(); }
+});
+for (const [video,side,meta,prefix] of [[ref,'参考',R,'ref'],[cut,'成片',T,'cut']]) {
+  $(prefix+'Name').title = $(prefix+'Name').textContent = meta.name;
+  $(prefix+'Fps').textContent = rate(meta.fps);
+  video.onerror = () => {
+    ready = false;
+    $('play').disabled = true;
+    fail(side + '视频无法读取，请检查文件位置及浏览器格式支持。  ' + meta.name);
+  };
+  video.onloadedmetadata = () => {
+    if (Math.abs(video.duration-meta.frames/meta.fps)>.12)
+      fail(side + '视频时长与分析结果不符，请核对文件版本。');
+    if (!ref.readyState || !cut.readyState || ref.error || cut.error || !$('alert').hidden) return;
+    if ([ref,cut].every(v=>v.videoWidth<v.videoHeight)) document.querySelector('.stage').classList.add('tall');
+    ready = true;
+    $('play').disabled = false;
+    const start = new URLSearchParams(location.hash.slice(1)).get('frame');
+    seek(Number.isSafeInteger(+start) ? +start : 0);
+  };
+  video.src = meta.url;
+}
+sync(0);
+</script>
+</body>
+</html>

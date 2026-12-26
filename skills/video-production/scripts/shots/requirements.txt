@@ -1,0 +1,4 @@
+# Direct and transitive set tested with CPython 3.12, Windows x64.
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+pillow==13.0.0
